@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sri Varu &amp; Co. — Landscape Estimation &amp; Preconstruction (CSI Division 32)</title>
-  <meta name="description" content="Quantity takeoff, cost estimating and bid support for US landscape and hardscape contractors across CSI Division 32 Exterior Improvements, delivered in your templates and timed to your bid deadlines." />
+  <title>Sri Varu &amp; Co. — Landscape, Sitework &amp; Utility Estimating (CSI Divisions 32 &amp; 33)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <meta name="description" content="ISO 9001:2015 certified quantity surveying, quantity takeoff, cost estimating and preconstruction bid support across CSI Divisions 32 & 33 — Serving US Landscape, Sitework & Utility Contractors in Preconstruction Services." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -14,19 +16,19 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- =======================================================================
-       Sticky Header (Single-line, zero-wrap + scroll progress bar)
+       Sticky Header
        ======================================================================= -->
   <header class="site-header" id="site-header">
     <div class="container site-header__inner">
       <a class="brand-lockup" href="#top" aria-label="Sri Varu & Co. home">
         <img class="brand-lockup__logo" src="assets/srivaru-logo.png" alt="Sri Varu & Co." />
         <span class="brand-lockup__divider" aria-hidden="true"></span>
-        <span class="brand-lockup__tag">Division 32 Estimating</span>
+        <span class="brand-lockup__tag">Divisions 32 &amp; 33 Estimating</span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <a class="primary-nav__link" href="#why-us">Why Us</a>
-        <a class="primary-nav__link" href="#scope">Division 32</a>
+        <a class="primary-nav__link" href="#scope">Divisions 32 &amp; 33</a>
         <a class="primary-nav__link" href="#services">Services</a>
         <a class="primary-nav__link" href="#platforms">Platforms</a>
         <a class="primary-nav__link" href="#workflow">Workflow</a>
@@ -34,7 +36,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--sm btn--forest" href="#sample-project">Free Sample Project</a>
+        <a class="btn btn--sm btn--primary" href="#sample-project">Free Sample Project</a>
         <button
           class="nav-toggle"
           id="nav-toggle"
@@ -59,60 +61,60 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav class="mobile-drawer__links" aria-label="Mobile navigation">
         <a class="mobile-drawer__link" href="#why-us">Why Us</a>
-        <a class="mobile-drawer__link" href="#scope">Division 32 Scope</a>
+        <a class="mobile-drawer__link" href="#scope">Divisions 32 &amp; 33 Scope</a>
         <a class="mobile-drawer__link" href="#services">What We Do</a>
         <a class="mobile-drawer__link" href="#platforms">Platforms &amp; Expertise</a>
-        <a class="mobile-drawer__link" href="#workflow">7-Step Workflow</a>
+        <a class="mobile-drawer__link" href="#workflow">8-Step Workflow</a>
         <a class="mobile-drawer__link" href="#engagement">Working Together</a>
       </nav>
       <div class="mobile-drawer__actions">
-        <a class="btn btn--forest" href="#sample-project">Request Free Sample Project</a>
+        <a class="btn btn--primary" href="#sample-project">Request Free Sample Project</a>
       </div>
     </div>
   </header>
 
   <main id="main-content">
     <!-- =====================================================================
-         Asymmetric Split Hero (Page 1)
+         Light Asymmetric Split Hero (Rising Lines Background)
          ===================================================================== -->
     <section class="hero" id="top">
-      <div class="hero__grid-overlay" aria-hidden="true"></div>
-      <svg class="topo-bg" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
-        <g fill="none" stroke="#5fa46b" stroke-opacity="0.16" stroke-width="1.3">
-          <path d="M-80 390 C 160 290, 420 470, 720 370 C 1020 270, 1240 400, 1520 310" />
-          <path d="M-80 440 C 180 340, 430 520, 730 420 C 1030 320, 1250 450, 1520 360" />
-          <path d="M-80 490 C 200 390, 440 570, 740 470 C 1040 370, 1260 500, 1520 410" />
-          <path d="M-80 540 C 220 440, 450 620, 750 520 C 1050 420, 1270 550, 1520 460" />
-          <path d="M-80 590 C 240 490, 460 670, 760 570 C 1060 470, 1280 600, 1520 510" />
-          <path d="M-80 640 C 260 540, 470 720, 770 620 C 1070 520, 1290 650, 1520 560" />
-        </g>
-      </svg>
+      <div class="rising-lines" id="rising-lines" aria-hidden="true">
+        <div class="rising-lines__horizon"></div>
+        <canvas class="rising-lines__canvas" id="rising-lines-canvas"></canvas>
+      </div>
 
       <div class="container hero__inner">
         <div class="hero__split">
           <div>
             <div class="hero__status-row">
+              <div class="iso-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                <span>ISO 9001:2015 Certified</span>
+              </div>
               <div class="overlap-badge" id="ct-status-badge" aria-live="polite">
                 <span class="overlap-badge__dot" aria-hidden="true"></span>
                 <span id="ct-status-text">Team hours: 2:30 AM – 11:30 AM US Central Time</span>
               </div>
             </div>
 
-            <span class="hero__eyebrow">CSI Division 32 · Exterior Improvements</span>
-            <h1 class="hero__title">Extra estimating capacity for your landscape bids.</h1>
+            <span class="hero__eyebrow">CSI Divisions 32 &amp; 33 · Exterior Improvements &amp; Utilities</span>
+            <h1 class="hero__title">Extra estimating capacity for your landscape, sitework &amp; utility bids.</h1>
             <p class="hero__lead">
-              Quantity takeoff, cost estimating and bid support for US landscape and hardscape contractors, delivered in your templates and timed to your bid deadlines.
+              Quantity surveying, takeoff, cost estimating and preconstruction bid support across CSI Divisions 32 &amp; 33 — serving US Landscape, Sitework &amp; Utility Contractors in Preconstruction Services, delivered in your templates and timed to your bid deadlines.
             </p>
             <div class="hero__ctas">
-              <a class="btn btn--lime" href="#sample-project">Request Free Sample Project</a>
-              <a class="btn btn--outline-dark" href="#scope">Explore Division 32 Scope</a>
+              <a class="btn btn--primary" href="#sample-project">Request Free Sample Project</a>
+              <a class="btn btn--outline-light" href="#scope">Explore Divisions 32 &amp; 33 Scope</a>
             </div>
           </div>
 
-          <aside class="hero-ledger" aria-label="Division 32 Takeoff Deliverable Snapshot">
+          <aside class="hero-ledger" aria-label="Divisions 32 and 33 Takeoff Deliverable Snapshot">
             <div class="hero-ledger__head">
-              <span class="hero-ledger__eyebrow">Division 32 · Takeoff Scope</span>
-              <span class="hero-ledger__qa">3-Person QA Review</span>
+              <span class="hero-ledger__eyebrow">Divisions 32 &amp; 33 · Takeoff Scope</span>
+              <span class="hero-ledger__qa">ISO 9001:2015 · 3-Person QA</span>
             </div>
 
             <div class="hero-ledger__rows">
@@ -134,10 +136,10 @@
 
               <div class="ledger-row">
                 <div class="ledger-row__left">
-                  <span class="ledger-row__code">CSI 32 14 00 · 32 32 00</span>
+                  <span class="ledger-row__code">CSI 32 14 00 · 32 15 00 · 32 32 00</span>
                   <span class="ledger-row__name">Hardscape &amp; Walls</span>
                 </div>
-                <span class="ledger-row__units">SF · LF · TON</span>
+                <span class="ledger-row__units">SF · LF · CY · TON</span>
               </div>
 
               <div class="ledger-row">
@@ -145,7 +147,15 @@
                   <span class="ledger-row__code">CSI 32 11 00 – 32 17 00</span>
                   <span class="ledger-row__name">Paving, Bases &amp; Surfacing</span>
                 </div>
-                <span class="ledger-row__units">SY · SF · TON</span>
+                <span class="ledger-row__units">SY · SF · CY · TON</span>
+              </div>
+
+              <div class="ledger-row">
+                <div class="ledger-row__left">
+                  <span class="ledger-row__code">CSI 33 10 00 · 33 30 00 · 33 40 00</span>
+                  <span class="ledger-row__name">Subdrainage, Utility &amp; Sewer Lines</span>
+                </div>
+                <span class="ledger-row__units">LF · CY · EA</span>
               </div>
             </div>
 
@@ -155,8 +165,8 @@
                 <span class="ledger-stat__val">Delivered in ~1 day</span>
               </div>
               <div class="ledger-stat">
-                <span class="ledger-stat__label">Addenda revisions</span>
-                <span class="ledger-stat__val">Updated in 1–2 days</span>
+                <span class="ledger-stat__label">Priced estimate / Addenda</span>
+                <span class="ledger-stat__val">3–4 days / 1–2 days</span>
               </div>
             </div>
           </aside>
@@ -164,7 +174,7 @@
 
         <div class="hero__pillars">
           <article class="hero-pillar">
-            <span class="icon-box icon-box--dark" aria-hidden="true">
+            <span class="icon-box" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22v-9"></path>
                 <path d="M15.14 8.86a4 4 0 0 0-6.28 0"></path>
@@ -173,13 +183,13 @@
               </svg>
             </span>
             <div class="hero-pillar__body">
-              <h2>Division 32 focus</h2>
-              <p>Planting, irrigation, paving, hardscape and site amenities.</p>
+              <h2>Divisions 32 &amp; 33 focus</h2>
+              <p>Planting, irrigation, paving, hardscape, site amenities, sports fields, subdrainage, utility and sewer lines.</p>
             </div>
           </article>
 
           <article class="hero-pillar">
-            <span class="icon-box icon-box--dark" aria-hidden="true">
+            <span class="icon-box" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="2"></rect>
                 <path d="M3 9h18"></path>
@@ -187,13 +197,13 @@
               </svg>
             </span>
             <div class="hero-pillar__body">
-              <h2>Your formats</h2>
-              <p>Your templates, units and workflow, aligned before work begins.</p>
+              <h2>Your formats or ours</h2>
+              <p>We follow your templates and standards—or share ours to see what fits your workflow best.</p>
             </div>
           </article>
 
           <article class="hero-pillar">
-            <span class="icon-box icon-box--dark" aria-hidden="true">
+            <span class="icon-box" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"></circle>
                 <polyline points="12 7 12 12 15.5 14"></polyline>
@@ -201,20 +211,20 @@
             </span>
             <div class="hero-pillar__body">
               <h2>Built for deadlines</h2>
-              <p>Small-project takeoffs in a day, with hours that overlap your US morning.</p>
+              <p>Small-project takeoffs in a day, with flexible hours from morning to evening matching your US schedule.</p>
             </div>
           </article>
         </div>
 
         <div class="hero__meta-bar">
-          <span>Chennai, Tamil Nadu, India · Serving US landscape contractors</span>
+          <span>Chennai, Tamil Nadu, India · Serving US Landscape, Sitework &amp; Utility Contractors in Preconstruction Services</span>
           <span>On-Screen Takeoff · ConstructConnect · PlanSwift · HeavyBid · Excel</span>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         Why Sri Varu & Co. (Page 2 — White Ground)
+         Why Sri Varu & Co. (White Ground)
          ===================================================================== -->
     <section class="section" id="why-us">
       <div class="container">
@@ -222,31 +232,33 @@
           <span class="eyebrow">Why Sri Varu &amp; Co.</span>
           <h2 class="section-title">Your estimating team, extended.</h2>
           <p class="section-lead">
-            Landscape bids arrive in clusters, with tight deadlines and large plan sets. We add takeoff and estimating capacity at those peaks, so your estimators can focus on pricing and winning work.
+            Bids arrive in clusters with tight deadlines and large plan sets. We add takeoff and estimating capacity at those peaks—taking care of material pricing and labour production rates so your estimators only need to focus on margins and tender strategies.
           </p>
         </header>
 
         <div class="kpi-strip reveal">
           <div class="kpi-cell">
             <div class="kpi-cell__value">$5M+</div>
-            <div class="kpi-cell__label">individual projects won</div>
+            <div class="kpi-cell__label">Supported bids on $5M+ projects</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-cell__value">10 days</div>
-            <div class="kpi-cell__label">$5M+ project, all addenda</div>
+            <div class="kpi-cell__label">Turnaround on a $5M+ project including all addenda</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-cell__value">4+ yrs</div>
-            <div class="kpi-cell__label">US landscape estimating experience</div>
+            <div class="kpi-cell__label">Team experience in US landscape, utility and sitework estimating</div>
           </div>
           <div class="kpi-cell">
-            <div class="kpi-cell__value">Free</div>
-            <div class="kpi-cell__label">sample project to start</div>
+            <div class="kpi-cell__value">ISO 9001:2015</div>
+            <div class="kpi-cell__label">Certified quality management · Free sample project to start</div>
           </div>
         </div>
 
         <p class="team-note">
-          A team of 10–15 in Chennai, India, growing with client demand. About 1.5 years serving US contractors, and currently supporting two contractors in Alabama.
+          <span>
+            A team of 10–15 in Chennai, India, growing with client demand. Serving US contractors since 2025, and currently supporting several contractors in the Southeast portion of the USA. Certified with the International Organization for Standardization (ISO 9001:2015).
+          </span>
         </p>
 
         <div class="pillars-grid">
@@ -254,7 +266,7 @@
             <div class="pillar-card__head">
               <div class="pillar-card__title-wrap">
                 <span class="num-badge" aria-hidden="true">01</span>
-                <h3>Division 32 focus</h3>
+                <h3>Divisions 32 &amp; 33 focus</h3>
               </div>
               <span class="icon-box" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -265,7 +277,7 @@
               </span>
             </div>
             <p>
-              We focus on exterior improvements: planting, irrigation, paving, hardscape, site amenities and demolition. We bid the way landscape contractors do.
+              We focus on exterior improvements and utilities across CSI Divisions 32 &amp; 33: planting, irrigation, paving, hardscape, site amenities, sports fields, demolition, subdrainage, utility and sewer lines. We estimate the way landscape and site contractors do.
             </p>
           </article>
 
@@ -283,7 +295,7 @@
               </span>
             </div>
             <p>
-              Our team works 2:30 AM to 11:30 AM US Central Time, starting before your day and overlapping your morning. Small-project takeoffs are delivered in a day.
+              We currently work 2:30 AM to 11:30 AM US Central Time, and we can adjust so our estimators work based on your timing to accompany you completely from morning to evening as per your timings. Small-project takeoffs are delivered in a day.
             </p>
           </article>
 
@@ -303,7 +315,7 @@
               </span>
             </div>
             <p>
-              We build in your templates, units and cost codes, in the software you already use, or deliver an organized workbook that is easy to import.
+              Either we can follow your templates, units, cost codes and standards in the software you already use, or—if you would like—we can share our own standards and organized workbook formats to see if that works for your team.
             </p>
           </article>
 
@@ -321,7 +333,7 @@
               </span>
             </div>
             <p>
-              Two estimators work on each takeoff and a third reviews it before submission. Every takeoff states its basis, assumptions and open questions.
+              Backed by our ISO 9001:2015 certified quality process, two estimators work on each takeoff and a third reviews it before submission. Before working on takeoff, we review plans and prepare an RFI document for your team, the Civil Engineer, or the Landscape Architect for confirmation.
             </p>
           </article>
         </div>
@@ -332,6 +344,8 @@
             <li class="support-pill">Landscape contractors</li>
             <li class="support-pill">Hardscape and paving subcontractors</li>
             <li class="support-pill">Irrigation contractors</li>
+            <li class="support-pill">Utility &amp; sewer contractors</li>
+            <li class="support-pill">Sports field &amp; fence contractors</li>
             <li class="support-pill">General contractor and design-build site teams</li>
           </ul>
         </div>
@@ -340,36 +354,36 @@
           <div class="statement-banner__body">
             <div class="accent-rule" aria-hidden="true"></div>
             <p>
-              Our aim is to work as an extension of your estimating team, with scope, assumptions and deliverables kept transparent.
+              Our aim is to work as an extension of your estimating team—handling material pricing, labour production rates and preconstruction detail transparently so your estimators can focus on margins and tender strategies.
             </p>
           </div>
-          <a class="btn btn--lime" href="#sample-project">Try a Free Sample Project</a>
+          <a class="btn btn--primary" href="#sample-project">Try a Free Sample Project</a>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         Service Scope · CSI Division 32 (Page 3 — Warm Limestone Ground)
+         Service Scope · CSI Divisions 32 & 33 (Warm Alabaster Ground)
          ===================================================================== -->
     <section class="section section--warm" id="scope">
       <div class="container">
-        <header class="section-header section-header--split">
-          <div>
-            <span class="eyebrow">Service Scope · CSI Division 32</span>
-            <h2 class="section-title">Every Division 32 scope, itemized.</h2>
-            <p class="section-lead">
-              Takeoffs and estimates across Division 32, plus demolition and drawing work.
-            </p>
-          </div>
+        <header class="section-header">
+          <span class="eyebrow">Service Scope · CSI Divisions 32 &amp; 33</span>
+          <h2 class="section-title">Every Division 32 &amp; 33 scope, itemized.</h2>
+          <p class="section-lead">
+            Quantity surveying, takeoffs and estimates across CSI Division 32 Exterior Improvements (including sports fields) and CSI Division 33 Subdrainage, Utility &amp; Sewer Lines, plus demolition and specialty site scopes.
+          </p>
         </header>
 
-        <div class="scope-filters" role="group" aria-label="Filter Division 32 scopes">
-          <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">All Scopes (6)</button>
+        <div class="scope-filters" role="group" aria-label="Filter Divisions 32 and 33 scopes">
+          <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">All Scopes (8)</button>
           <button class="filter-tab" type="button" data-filter="planting" aria-pressed="false">Planting</button>
           <button class="filter-tab" type="button" data-filter="paving" aria-pressed="false">Paving</button>
           <button class="filter-tab" type="button" data-filter="irrigation" aria-pressed="false">Irrigation</button>
           <button class="filter-tab" type="button" data-filter="hardscape" aria-pressed="false">Hardscape</button>
           <button class="filter-tab" type="button" data-filter="amenities" aria-pressed="false">Site Amenities</button>
+          <button class="filter-tab" type="button" data-filter="sports" aria-pressed="false">Sports Fields</button>
+          <button class="filter-tab" type="button" data-filter="division33" aria-pressed="false">Division 33 Utilities</button>
           <button class="filter-tab" type="button" data-filter="additional" aria-pressed="false">Additional</button>
         </div>
 
@@ -394,6 +408,7 @@
               <li>Planting beds, tree pits, landscape edging and staking</li>
               <li>Landscape restoration and related planting items</li>
             </ul>
+            <div class="scope-card__units">Units: EA · SF · SY · CY · LF</div>
           </article>
 
           <article class="scope-card" data-scope="paving">
@@ -418,6 +433,7 @@
               <li>Concrete paving, sidewalks, curbs and gutters</li>
               <li>Pavement markings and related specialties</li>
             </ul>
+            <div class="scope-card__units">Units: SY · SF · CY · LF · TON</div>
           </article>
 
           <article class="scope-card" data-scope="irrigation">
@@ -439,6 +455,7 @@
               <li>Controllers, backflow assemblies and accessories</li>
               <li>Zone and component quantity schedules</li>
             </ul>
+            <div class="scope-card__units">Units: LF · EA</div>
           </article>
 
           <article class="scope-card" data-scope="hardscape">
@@ -465,6 +482,7 @@
               <li>Landscape steps, ramps and decorative stone</li>
               <li>Decorative gravel, edging and hardscape materials</li>
             </ul>
+            <div class="scope-card__units">Units: SF · LF · CY · TON · EA</div>
           </article>
 
           <article class="scope-card" data-scope="amenities">
@@ -488,6 +506,54 @@
               <li>Site amenities, fixtures and landscape accessories</li>
               <li>Quantity schedules for site improvement items</li>
             </ul>
+            <div class="scope-card__units">Units: EA · LF · SF</div>
+          </article>
+
+          <article class="scope-card" data-scope="sports">
+            <div class="scope-card__top">
+              <div>
+                <span class="csi-code">32 18 00 · SPORTS FIELDS</span>
+                <h3>Sports Fields</h3>
+              </div>
+              <span class="icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
+            <ul class="bullet-list">
+              <li>All types of sports field projects: Baseball, Softball, Football, Soccer and athletic fields</li>
+              <li>Infield and outfield areas, turf, warning tracks and surfacing</li>
+              <li>All field amenities, dugouts, bleachers, scoreboards and accessories</li>
+              <li>Perimeter fencing, backstops, netting and gates around fields</li>
+            </ul>
+            <div class="scope-card__units">Units: SF · SY · CY · LF · EA</div>
+          </article>
+
+          <article class="scope-card" data-scope="division33">
+            <div class="scope-card__top">
+              <div>
+                <span class="csi-code">CSI DIVISION 33 · 33 10 00 · 33 30 00 · 33 40 00</span>
+                <h3>Subdrainage, Utility &amp; Sewer Lines</h3>
+              </div>
+              <span class="icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10h18"></path>
+                  <path d="M3 14h18"></path>
+                  <path d="M8 6v4"></path>
+                  <path d="M16 14v4"></path>
+                </svg>
+              </span>
+            </div>
+            <ul class="bullet-list">
+              <li>Division 33 Quantity Surveying &amp; Estimating across all subdrainage systems</li>
+              <li>Storm drainage, perforated piping, catch basins and underdrains</li>
+              <li>Water, utility and sanitary sewer lines with fittings and structures</li>
+              <li>Trenching, bedding, backfill and aggregate quantities</li>
+            </ul>
+            <div class="scope-card__units">Units: LF · CY · TON · EA</div>
           </article>
 
           <article class="scope-card" data-scope="additional">
@@ -506,10 +572,11 @@
             </div>
             <ul class="bullet-list">
               <li>Demolition scope shown in the bid documents</li>
-              <li>Takeoffs from as-built irrigation (IRR) drawings</li>
-              <li>Takeoffs in sloped areas</li>
-              <li>All types of paving and pipeline takeoffs</li>
+              <li>Takeoffs from irrigation as-built drawings</li>
+              <li>Slope-adjusted takeoffs for planting, paving and grading areas</li>
+              <li>Dog park areas with fiber mulch, synthetic turf and playground amenities</li>
             </ul>
+            <div class="scope-card__units">Units: SF · SY · LF · CY · TON · EA</div>
           </article>
         </div>
 
@@ -533,7 +600,7 @@
     </section>
 
     <!-- =====================================================================
-         What We Do For Your Bid (Page 4 — Sticky Left + Scrolling Right)
+         What We Do For Your Bid (Sticky Left + Reordered 5 Services Right)
          ===================================================================== -->
     <section class="section" id="services">
       <div class="container">
@@ -543,13 +610,19 @@
               <span class="eyebrow">What We Do For Your Bid</span>
               <h2 class="section-title">From plan sheets to bid-ready numbers.</h2>
               <p class="section-lead">
-                Take on a single takeoff, or hand over the full preconstruction workflow. Every service is scoped to your project and your instructions.
+                Take on a single takeoff, or hand over the full preconstruction workflow across Divisions 32 &amp; 33. Every service is scoped to your project and your instructions.
               </p>
             </header>
 
             <div class="deliverables-box">
               <div class="deliverables-box__eyebrow">What You Receive</div>
               <ul class="deliverables-grid">
+                <li class="deliverable-item">
+                  <span class="check-circle" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <span>Clarification log and RFI register (before takeoff)</span>
+                </li>
                 <li class="deliverable-item">
                   <span class="check-circle" aria-hidden="true">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -561,12 +634,6 @@
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   </span>
                   <span>Bill of quantities and material summaries</span>
-                </li>
-                <li class="deliverable-item">
-                  <span class="check-circle" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  </span>
-                  <span>Scope-wise cost estimate</span>
                 </li>
                 <li class="deliverable-item">
                   <span class="check-circle" aria-hidden="true">
@@ -590,17 +657,17 @@
                   <span class="check-circle" aria-hidden="true">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   </span>
-                  <span>Clarification log and RFI register</span>
+                  <span>Scope-wise cost estimate (material &amp; labour priced)</span>
                 </li>
                 <li class="deliverable-item">
                   <span class="check-circle" aria-hidden="true">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   </span>
-                  <span>Bid summary and supporting documents</span>
+                  <span>Bid summary, addenda updates and supporting documents</span>
                 </li>
               </ul>
               <p class="deliverables-box__note">
-                Deliverable format, level of detail and software are aligned with your existing templates and workflow before work begins.
+                Deliverable format, level of detail and software are aligned with your existing templates—or our standards—before work begins.
               </p>
             </div>
           </div>
@@ -610,7 +677,25 @@
               <div class="service-card__head">
                 <div class="service-card__title-wrap">
                   <span class="service-card__num">01</span>
-                  <h3>Quantity Takeoff</h3>
+                  <h3>Drawing &amp; Specification Review and RFIs</h3>
+                </div>
+                <span class="icon-box" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+              </div>
+              <p>
+                Before working on takeoff, we cross-check landscape, irrigation, hardscape, sports field, utility and site plans against details and written specifications, and send either you, the Civil Engineer, or the Landscape Architect the RFI (Request for Information) document for confirmation or answers.
+              </p>
+            </article>
+
+            <article class="service-card reveal">
+              <div class="service-card__head">
+                <div class="service-card__title-wrap">
+                  <span class="service-card__num">02</span>
+                  <h3>Quantity Takeoff (Based on RFI Response)</h3>
                 </div>
                 <span class="icon-box" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -623,15 +708,33 @@
                 </span>
               </div>
               <p>
-                Review of drawings, details, schedules and specifications. Measurement by trade, scope and material, itemized takeoff sheets and, on request, marked-up drawings. Gaps and scope overlaps are flagged.
+                Using confirmed RFI responses, drawings, details and schedules, we measure quantities by trade, scope and material across Divisions 32 &amp; 33—delivering itemized takeoff sheets and, on request, marked-up drawings with gaps and scope overlaps flagged.
               </p>
             </article>
 
             <article class="service-card reveal">
               <div class="service-card__head">
                 <div class="service-card__title-wrap">
-                  <span class="service-card__num">02</span>
-                  <h3>Cost Estimation</h3>
+                  <span class="service-card__num">03</span>
+                  <h3>RFQ &amp; Vendor Coordination</h3>
+                </div>
+                <span class="icon-box" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+              </div>
+              <p>
+                Before starting the RFQ process, we request an email address on your company domain to reach vendors. We send RFQ packages and material schedules to several vendors for each material near the project location—minimum 4 vendors per material and 10 to 13 vendors for all plant pricing—to check for competitive pricing and build a complete bid tabulation.
+              </p>
+            </article>
+
+            <article class="service-card reveal">
+              <div class="service-card__head">
+                <div class="service-card__title-wrap">
+                  <span class="service-card__num">04</span>
+                  <h3>Cost Analysis and Cost Estimating</h3>
                 </div>
                 <span class="icon-box" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -645,33 +748,15 @@
                 </span>
               </div>
               <p>
-                Unit-rate build-ups using your pricing inputs or agreed rates, with material, labor and equipment components organized by bid item, trade or work area. Assumptions and exclusions are stated.
+                Complete unit-rate build-ups where we take care of material pricing and labour production rates, with material, labour and equipment components organized by bid item, trade or work area—so your estimators only need to focus on margins and tender strategies. Assumptions and exclusions are clearly stated.
               </p>
             </article>
 
             <article class="service-card reveal">
               <div class="service-card__head">
                 <div class="service-card__title-wrap">
-                  <span class="service-card__num">03</span>
-                  <h3>RFQs and Vendor Coordination</h3>
-                </div>
-                <span class="icon-box" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                  </svg>
-                </span>
-              </div>
-              <p>
-                RFQ packages and material schedules, quote requests sent from an email address on your company domain, and a bid tabulation comparing scope, inclusions, exclusions and commercial terms.
-              </p>
-            </article>
-
-            <article class="service-card reveal">
-              <div class="service-card__head">
-                <div class="service-card__title-wrap">
-                  <span class="service-card__num">04</span>
-                  <h3>Bid and Addenda Support</h3>
+                  <span class="service-card__num">05</span>
+                  <h3>Reviewing Addenda &amp; Bid Support</h3>
                 </div>
                 <span class="icon-box" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -682,25 +767,7 @@
                 </span>
               </div>
               <p>
-                Bid quantity summaries and estimate workbooks, support with bid forms and proposal schedules, and addenda tracking that identifies exactly which estimate items are affected.
-              </p>
-            </article>
-
-            <article class="service-card reveal">
-              <div class="service-card__head">
-                <div class="service-card__title-wrap">
-                  <span class="service-card__num">05</span>
-                  <h3>Drawing and Specification Review</h3>
-                </div>
-                <span class="icon-box" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  </svg>
-                </span>
-              </div>
-              <p>
-                Cross-check of landscape, irrigation, hardscape and site plans against details and written specifications, with a clarification log, potential RFIs and a summary of revision impacts.
+                Reviewing any addenda received to identify exactly which takeoff and estimate items are affected, updating files within 1 to 2 days, and preparing bid quantity summaries, estimate workbooks, bid forms and proposal schedules.
               </p>
             </article>
           </div>
@@ -709,11 +776,11 @@
     </section>
 
     <!-- =====================================================================
-         Tools & Expertise (Page 5 — Deep Forest Dark Contrast Band)
+         Tools & Expertise (Light Sage Mist Band)
          ===================================================================== -->
-    <section class="section section--dark" id="platforms">
+    <section class="section section--mist" id="platforms">
       <svg class="topo-bg" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
-        <g fill="none" stroke="#5fa46b" stroke-opacity="0.12" stroke-width="1.2">
+        <g fill="none" stroke="#276742" stroke-opacity="0.09" stroke-width="1.2">
           <path d="M-60 120 C 260 60, 540 220, 880 130 C 1140 60, 1300 170, 1500 100" />
           <path d="M-60 220 C 280 160, 560 320, 900 230 C 1160 160, 1320 270, 1500 200" />
           <path d="M-60 560 C 280 480, 580 650, 920 550 C 1180 470, 1320 590, 1500 510" />
@@ -722,7 +789,7 @@
 
       <div class="container">
         <header class="section-header">
-          <span class="eyebrow eyebrow--lime">Tools and Expertise</span>
+          <span class="eyebrow">Tools and Expertise</span>
           <h2 class="section-title">Built on the platforms estimators use.</h2>
           <p class="section-lead">
             Our team works in the takeoff and estimating tools your estimators already know, so handoffs are smooth and every file is easy to review.
@@ -738,7 +805,7 @@
                   <h3>On-Screen Takeoff</h3>
                   <span class="platform-card__type">Digital Takeoff</span>
                 </div>
-                <span class="icon-box icon-box--dark" aria-hidden="true">
+                <span class="icon-box" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2"></rect>
                     <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -755,7 +822,7 @@
                   <h3>ConstructConnect</h3>
                   <span class="platform-card__type">Takeoff and Bid Documents</span>
                 </div>
-                <span class="icon-box icon-box--dark" aria-hidden="true">
+                <span class="icon-box" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
                     <circle cx="12" cy="12" r="3"></circle>
@@ -771,7 +838,7 @@
                   <h3>PlanSwift</h3>
                   <span class="platform-card__type">Digital Takeoff</span>
                 </div>
-                <span class="icon-box icon-box--dark" aria-hidden="true">
+                <span class="icon-box" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
                     <line x1="9" y1="3" x2="9" y2="18"></line>
@@ -793,14 +860,14 @@
                   <h3>HeavyBid</h3>
                   <span class="platform-card__type">Estimating Software</span>
                 </div>
-                <span class="icon-box icon-box--dark" aria-hidden="true">
+                <span class="icon-box" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="1" x2="12" y2="23"></line>
                     <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                   </svg>
                 </span>
               </div>
-              <p>Bid-item estimating with unit-rate, material, labor and equipment pricing.</p>
+              <p>Bid-item estimating with unit-rate, material, labour and equipment pricing.</p>
             </article>
 
             <article class="platform-card reveal">
@@ -809,7 +876,7 @@
                   <h3>Excel</h3>
                   <span class="platform-card__type">Custom Estimate Workbooks</span>
                 </div>
-                <span class="icon-box icon-box--dark" aria-hidden="true">
+                <span class="icon-box" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="2"></rect>
                     <line x1="3" y1="9" x2="21" y2="9"></line>
@@ -818,7 +885,7 @@
                   </svg>
                 </span>
               </div>
-              <p>Estimate workbooks and templates built to your format, with formulas that can be traced and checked.</p>
+              <p>Estimate workbooks and templates built to your format—or our standards—with formulas that can be traced and checked.</p>
             </article>
           </div>
         </div>
@@ -830,7 +897,7 @@
               <div class="accent-rule" aria-hidden="true"></div>
               <h3>Drawings, addenda and RFIs</h3>
               <p>
-                We read and review drawings, details and specifications, track addenda and revisions, and prepare clarification logs and RFIs for conflicts or missing information.
+                Before working on takeoff, we review drawings, details and specifications, send RFI documents to you, the Civil Engineer, or the Landscape Architect for confirmation, and track all addenda and revisions.
               </p>
             </article>
 
@@ -838,7 +905,7 @@
               <div class="accent-rule" aria-hidden="true"></div>
               <h3>RFQs and vendor management</h3>
               <p>
-                We prepare RFQ packages, coordinate supplier and subcontractor quotations from an email address on your company domain, and track responses through to a complete bid tabulation.
+                We prepare RFQ packages, coordinate quotations from an email address on your company domain with several vendors near the project location (minimum 4 vendors per material and 10 to 13 vendors for plant pricing), and track responses through a complete bid tabulation.
               </p>
             </article>
 
@@ -846,7 +913,7 @@
               <div class="accent-rule" aria-hidden="true"></div>
               <h3>Cost analysis</h3>
               <p>
-                We build unit-rate cost breakdowns, compare vendor quotes on scope and commercial terms, and document assumptions and exclusions. We know US plant names and market rates.
+                We build unit-rate cost breakdowns, compare vendor quotes on scope and commercial terms, and document assumptions and exclusions. We are familiar with US plant names and regional pricing, and we prepare material and labour pricing so your estimators can focus on margins and tender strategy.
               </p>
             </article>
           </div>
@@ -854,7 +921,7 @@
 
         <div class="platforms-meta-foot">
           <p class="platforms-footnote">
-            We work in the software you already use: you provide the access, and we follow your templates and formats.
+            We work in the software you already use: you provide the access, and we follow your templates and formats—or share our standards.
           </p>
           <p class="trademark-note">
             On-Screen Takeoff, ConstructConnect, PlanSwift, HeavyBid and Excel are trademarks of their respective owners.
@@ -864,7 +931,7 @@
     </section>
 
     <!-- =====================================================================
-         Our Workflow (Page 6 — White Ground)
+         Our Workflow (8-Step Process with Timings Matching Turnaround)
          ===================================================================== -->
     <section class="section" id="workflow">
       <div class="container">
@@ -872,7 +939,7 @@
           <span class="eyebrow">Our Workflow</span>
           <h2 class="section-title">From bid package to bid-ready proposal.</h2>
           <p class="section-lead">
-            A clear seven-step process, so you know what happens at every stage and what you receive at the end.
+            A clear eight-step process with transparent typical timings—so you know what happens at every stage and what you receive at the end.
           </p>
         </header>
 
@@ -882,10 +949,13 @@
             <div class="timeline-step__card">
               <div class="timeline-step__head">
                 <h3>Review drawings and bid forms</h3>
-                <span class="workflow-tag">RFIs prepared if needed</span>
+                <div class="timeline-step__badges">
+                  <span class="timing-tag">Day 1 · Initial review</span>
+                  <span class="workflow-tag">RFIs sent before takeoff</span>
+                </div>
               </div>
               <p>
-                We study the drawings, specifications, addenda, bid package and bid forms in full. Conflicts, gaps and missing information are logged and turned into RFIs for your team to submit.
+                Before working on takeoff, we study the drawings, specifications, addenda, bid package and bid forms in full. Conflicts, gaps and missing information are logged into an RFI (Request for Information) document and sent to you, the Civil Engineer, or the Landscape Architect for confirmation or answers.
               </p>
             </div>
           </li>
@@ -895,10 +965,13 @@
             <div class="timeline-step__card">
               <div class="timeline-step__head">
                 <h3>Quantity takeoff</h3>
-                <span class="workflow-tag">On-Screen Takeoff · ConstructConnect · PlanSwift</span>
+                <div class="timeline-step__badges">
+                  <span class="timing-tag">~1 day (small projects)</span>
+                  <span class="workflow-tag">On-Screen Takeoff · ConstructConnect · PlanSwift</span>
+                </div>
               </div>
               <p>
-                Quantities are measured by trade, scope and material in our takeoff platforms and organized by bid item.
+                Based on RFI responses, quantities are measured by trade, scope and material across Divisions 32 &amp; 33 in our takeoff platforms and organized by bid item.
               </p>
             </div>
           </li>
@@ -908,7 +981,10 @@
             <div class="timeline-step__card">
               <div class="timeline-step__head">
                 <h3>Quality check</h3>
-                <span class="workflow-tag">Three-person review</span>
+                <div class="timeline-step__badges">
+                  <span class="timing-tag">Same day · Prior to submission</span>
+                  <span class="workflow-tag">ISO 9001:2015 · Three-person review</span>
+                </div>
               </div>
               <p>
                 Two estimators work on each takeoff, and a third reviews it against the drawings, specifications and addenda before submission.
@@ -921,10 +997,13 @@
             <div class="timeline-step__card">
               <div class="timeline-step__head">
                 <h3>RFQ process</h3>
-                <span class="workflow-tag">Several vendors per material</span>
+                <div class="timeline-step__badges">
+                  <span class="timing-tag">Days 1–2</span>
+                  <span class="workflow-tag">4+ vendors/material · 10–13 plant vendors</span>
+                </div>
               </div>
               <p>
-                We reach out to several vendors for all the materials in your bid package, using an email address on your company domain so vendors know exactly who is asking.
+                Before starting the RFQ process, we request that the contractor build an email address on their company domain so vendors know exactly who is asking. We reach out to several vendors for each material near the project location—minimum 4 vendors per material and 10 to 13 vendors for all plant pricing—to check for competitive pricing.
               </p>
             </div>
           </li>
@@ -934,10 +1013,13 @@
             <div class="timeline-step__card">
               <div class="timeline-step__head">
                 <h3>Quote review and selection</h3>
-                <span class="workflow-tag">Meets the architect’s standards</span>
+                <div class="timeline-step__badges">
+                  <span class="timing-tag">Days 2–3</span>
+                  <span class="workflow-tag">Meets specifications &amp; addenda</span>
+                </div>
               </div>
               <p>
-                We review every quote received for price, scope, inclusions and exclusions, and recommend the best and most accurate option that meets the architect’s standards.
+                We review every quote received for price, scope, inclusions and exclusions, and recommend the best-value option that meets the specifications and addenda.
               </p>
             </div>
           </li>
@@ -947,10 +1029,13 @@
             <div class="timeline-step__card">
               <div class="timeline-step__head">
                 <h3>Estimating</h3>
-                <span class="workflow-tag">HeavyBid · Excel</span>
+                <div class="timeline-step__badges">
+                  <span class="timing-tag">Days 3–4 (priced estimate)</span>
+                  <span class="workflow-tag">HeavyBid · Excel</span>
+                </div>
               </div>
               <p>
-                Quantities and selected prices are built into the estimate in HeavyBid or in Excel, with unit rates, assumptions and exclusions clearly stated.
+                Quantities, selected vendor pricing and labour production rates are built into the estimate in HeavyBid or in Excel, with unit rates, assumptions and exclusions clearly stated.
               </p>
             </div>
           </li>
@@ -959,11 +1044,30 @@
             <div class="timeline-step__marker" aria-hidden="true">7</div>
             <div class="timeline-step__card">
               <div class="timeline-step__head">
-                <h3>Proposal and bid documents</h3>
-                <span class="workflow-tag">Bid-ready package</span>
+                <h3>Contractor’s review &amp; approval</h3>
+                <div class="timeline-step__badges">
+                  <span class="timing-tag">Day 4 · Client sign-off</span>
+                  <span class="workflow-tag">Margins &amp; tender strategy</span>
+                </div>
               </div>
               <p>
-                Once the estimate is complete, we prepare the proposal and the other documents required to submit the bid.
+                Your team reviews the completed takeoff, cost breakdown, assumptions and exclusions—applying your final margins and tender strategy before approving the numbers for proposal assembly.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-step reveal">
+            <div class="timeline-step__marker" aria-hidden="true">8</div>
+            <div class="timeline-step__card">
+              <div class="timeline-step__head">
+                <h3>Proposal and bid documents</h3>
+                <div class="timeline-step__badges">
+                  <span class="timing-tag">Day 4 · Addenda in 1–2 days</span>
+                  <span class="workflow-tag">Bid-ready package</span>
+                </div>
+              </div>
+              <p>
+                Once approved, we prepare the proposal and the other documents required to submit the bid. If addenda arrive, we update the takeoff and estimate and send revised files within 1 to 2 days.
               </p>
             </div>
           </li>
@@ -1002,16 +1106,16 @@
               <span>Access to your takeoff and estimating software</span>
             </label>
             <label class="check-option">
-              <input type="checkbox" value="Your templates, cost codes or preferred format" />
-              <span>Your templates, cost codes or preferred format</span>
+              <input type="checkbox" value="Your templates, cost codes or preferred format (or use our standards)" />
+              <span>Your templates, cost codes or preferred format (or use our standards)</span>
             </label>
             <label class="check-option">
               <input type="checkbox" value="An email address on your domain for vendor outreach" />
               <span>An email address on your domain for vendor outreach</span>
             </label>
             <label class="check-option">
-              <input type="checkbox" value="Unit prices or rate inputs, if estimating is included" />
-              <span>Unit prices or rate inputs, if estimating is included</span>
+              <input type="checkbox" value="Project location and preferred local vendor contacts (if any)" />
+              <span>Project location and preferred local vendor contacts (if any)</span>
             </label>
             <label class="check-option">
               <input type="checkbox" value="Scope notes on inclusions and exclusions" />
@@ -1020,8 +1124,8 @@
           </div>
 
           <div class="readiness-box__footer">
-            <span class="readiness-box__hint">Don’t have everything yet? Drawings and a bid form are enough to start a free sample project.</span>
-            <button class="btn btn--sm btn--forest" type="button" id="attach-checklist-btn">
+            <span class="readiness-box__hint">Drawings and Bid Package are only enough to start working on it.</span>
+            <button class="btn btn--sm btn--primary" type="button" id="attach-checklist-btn">
               Include checked items in sample request
             </button>
           </div>
@@ -1030,7 +1134,7 @@
     </section>
 
     <!-- =====================================================================
-         Working Together (Page 7 — Warm Limestone Ground)
+         Working Together (Warm Alabaster Ground)
          ===================================================================== -->
     <section class="section section--warm" id="engagement">
       <div class="container">
@@ -1044,28 +1148,28 @@
 
         <div class="engagement-grid" role="group" aria-label="Engagement models">
           <button class="engagement-card reveal" type="button" data-engagement="Project-based" aria-pressed="false">
-            <div class="accent-rule accent-rule--sage" aria-hidden="true"></div>
+            <div class="accent-rule" aria-hidden="true"></div>
             <h3>Project-based</h3>
             <p>Individual takeoffs or estimates for a single bid.</p>
             <span class="engagement-card__tag">Select model →</span>
           </button>
 
           <button class="engagement-card reveal" type="button" data-engagement="Trade-package support" aria-pressed="false">
-            <div class="accent-rule accent-rule--sage" aria-hidden="true"></div>
+            <div class="accent-rule" aria-hidden="true"></div>
             <h3>Trade-package support</h3>
-            <p>Dedicated support for your Division 32 scopes.</p>
+            <p>Dedicated support for your Division 32 &amp; 33 scopes.</p>
             <span class="engagement-card__tag">Select model →</span>
           </button>
 
           <button class="engagement-card reveal" type="button" data-engagement="Overflow estimating" aria-pressed="false">
-            <div class="accent-rule accent-rule--sage" aria-hidden="true"></div>
+            <div class="accent-rule" aria-hidden="true"></div>
             <h3>Overflow estimating</h3>
             <p>Extra capacity during busy bid periods.</p>
             <span class="engagement-card__tag">Select model →</span>
           </button>
 
           <button class="engagement-card reveal" type="button" data-engagement="Ongoing support" aria-pressed="false">
-            <div class="accent-rule accent-rule--sage" aria-hidden="true"></div>
+            <div class="accent-rule" aria-hidden="true"></div>
             <h3>Ongoing support</h3>
             <p>Recurring support, with our team growing as your workload does.</p>
             <span class="engagement-card__tag">Select model →</span>
@@ -1083,7 +1187,7 @@
             <div>
               <h3>Turnaround</h3>
               <p>
-                Small projects: takeoff in about a day and a priced estimate in three to four days. When addenda arrive, we update the takeoff and send revised files within a day or two.
+                Small projects: initial review, takeoff and 3-person QC in about 1 day, and a full priced estimate (with vendor RFQs and contractor review) in 3 to 4 days. When addenda arrive, we update the takeoff and estimate and send revised files within 1 to 2 days.
               </p>
             </div>
           </article>
@@ -1115,7 +1219,7 @@
             <div>
               <h3>Working hours</h3>
               <p>
-                2:30 AM to 11:30 AM US Central Time, overlapping your US morning. We can move to a full night shift to match your hours.
+                We currently work 2:30 AM to 11:30 AM US Central Time, and we can adjust so our estimators work based on your timing to accompany you completely from morning to evening as per your timings.
               </p>
             </div>
           </article>
@@ -1130,7 +1234,7 @@
             <div>
               <h3>Quality control</h3>
               <p>
-                Two estimators work on each takeoff, and a third reviews everything before it is submitted.
+                Certified with ISO 9001:2015 (International Organization for Standardization). Two estimators work on each takeoff, and a third reviews everything before it is submitted.
               </p>
             </div>
           </article>
@@ -1174,7 +1278,7 @@
             <div>
               <h3>Vendor outreach</h3>
               <p>
-                Vendors hear from your company. We use an email address on your domain, so vendors know who is asking.
+                Before starting the RFQ process, we request an email address on your company domain so vendors know who is asking. We contact several vendors near the project location—minimum 4 vendors per material and 10 to 13 vendors for all plant pricing.
               </p>
             </div>
           </article>
@@ -1198,7 +1302,7 @@
     </section>
 
     <!-- =====================================================================
-         Next Step — Free Sample Project & Contact (Page 8 — White Ground)
+         Next Step — Free Sample Project & Light Contact Studio
          ===================================================================== -->
     <section class="section" id="sample-project">
       <div class="container">
@@ -1221,7 +1325,7 @@
             </div>
             <h3>Send a sample package</h3>
             <p>
-              Share the drawings and bid form from a recent or upcoming project, whichever you are comfortable with.
+              Share the drawings and bid package from a recent or upcoming project, whichever you are comfortable with.
             </p>
           </article>
 
@@ -1235,7 +1339,7 @@
             </div>
             <h3>We deliver the work</h3>
             <p>
-              You receive our takeoff, notes and any RFIs in your preferred format, following our seven-step workflow.
+              You receive our RFI log, takeoff, notes and estimate in your preferred format—or our standards—following our eight-step workflow.
             </p>
           </article>
 
@@ -1255,7 +1359,7 @@
             <span class="eyebrow">Prefer to Talk First?</span>
             <h3>Let’s discuss it over a call.</h3>
             <p>
-              If you are interested, or have an upcoming bid where extra estimating help would be useful, we would welcome a call to understand your projects and see how we can support your team. We can adjust our hours to match your time zone.
+              If you are interested, or have an upcoming bid where extra estimating help would be useful, we would welcome a call to understand your projects and see how we can support your team. We can adjust our hours to match your time zone from morning to evening.
             </p>
           </div>
           <button class="btn btn--outline-light" type="button" id="switch-to-call-btn">
@@ -1265,22 +1369,21 @@
 
         <div class="closing-card" id="contact">
           <svg class="topo-bg" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
-            <g fill="none" stroke="#5fa46b" stroke-opacity="0.18" stroke-width="1.4">
+            <g fill="none" stroke="#276742" stroke-opacity="0.1" stroke-width="1.3">
               <path d="M-40 160 C 200 90, 440 240, 740 150 C 980 80, 1140 190, 1260 120" />
               <path d="M-40 230 C 220 160, 460 310, 760 220 C 1000 150, 1160 260, 1260 190" />
               <path d="M-40 300 C 240 230, 480 380, 780 290 C 1020 220, 1180 330, 1260 260" />
               <path d="M-40 370 C 260 300, 500 450, 800 360 C 1040 290, 1200 400, 1260 330" />
               <path d="M-40 440 C 280 370, 520 520, 820 430 C 1060 360, 1220 470, 1260 400" />
-              <path d="M-40 510 C 300 440, 540 590, 840 500 C 1080 430, 1240 540, 1260 470" />
             </g>
           </svg>
 
           <div class="closing-card__grid">
             <div>
-              <span class="eyebrow eyebrow--lime">Let’s Discuss Your Next Bid</span>
+              <span class="eyebrow">Let’s Discuss Your Next Bid</span>
               <h3 class="closing-card__title">Send us a sample project, or book a call.</h3>
               <p class="closing-card__lead">
-                It is a low-risk way to see how our takeoffs and estimates fit your workflow.
+                It is a low-risk way to see how our Division 32 &amp; 33 takeoffs and estimates fit your workflow.
               </p>
 
               <div class="contact-meta-grid">
@@ -1338,7 +1441,7 @@
 
                   <div>
                     <label class="form-label" for="req-company">Company *</label>
-                    <input class="form-control" id="req-company" name="company" type="text" placeholder="Acme Landscape Contractors" required />
+                    <input class="form-control" id="req-company" name="company" type="text" placeholder="Acme Sitework &amp; Landscape" required />
                     <span class="form-error" id="err-company">Please enter your company name.</span>
                   </div>
 
@@ -1354,21 +1457,23 @@
                   </div>
 
                   <div>
-                    <label class="form-label" for="req-scope">Primary Division 32 Scope</label>
+                    <label class="form-label" for="req-scope">Primary Division 32 &amp; 33 Scope</label>
                     <select class="form-control" id="req-scope" name="scope">
-                      <option value="Full Division 32 Package">Full Division 32 Package</option>
+                      <option value="Full Division 32 &amp; 33 Package">Full Division 32 &amp; 33 Package</option>
                       <option value="Planting &amp; Landscaping (32 91 00–32 94 00)">Planting &amp; Landscaping (32 91 00–32 94 00)</option>
                       <option value="Paving, Bases &amp; Surfacing (32 11 00–32 17 00)">Paving, Bases &amp; Surfacing (32 11 00–32 17 00)</option>
                       <option value="Irrigation (32 84 00)">Irrigation (32 84 00)</option>
                       <option value="Hardscape &amp; Walls (32 14 00 / 32 15 00 / 32 32 00)">Hardscape &amp; Walls</option>
                       <option value="Site Improvements &amp; Furnishings (32 31 00–32 39 00)">Site Improvements &amp; Furnishings</option>
+                      <option value="Sports Fields (Baseball, Softball, Football, etc.)">Sports Fields (Baseball, Softball, Football, etc.)</option>
+                      <option value="Division 33 — Subdrainage, Utility &amp; Sewer Lines">Division 33 — Subdrainage, Utility &amp; Sewer Lines</option>
                     </select>
                   </div>
 
                   <div>
                     <label class="form-label" for="req-platform">Preferred Platform</label>
                     <select class="form-control" id="req-platform" name="platform">
-                      <option value="Excel Workbook (Your Template)">Excel Workbook (Your Template)</option>
+                      <option value="Excel Workbook (Your Template or Ours)">Excel Workbook (Your Template or Ours)</option>
                       <option value="On-Screen Takeoff">On-Screen Takeoff</option>
                       <option value="ConstructConnect">ConstructConnect</option>
                       <option value="PlanSwift">PlanSwift</option>
@@ -1393,14 +1498,14 @@
                       class="form-control"
                       id="req-notes"
                       name="notes"
-                      placeholder="Share project type, plan link or SharePoint/OneDrive preference, and preferred time zone for a call."
+                      placeholder="Share project location, plan link or SharePoint/OneDrive preference, and preferred time zone for a call."
                     ></textarea>
                   </div>
                 </div>
 
                 <div class="form-submit-row">
                   <span class="form-hint">Generates a structured brief ready to send to Durkesh.</span>
-                  <button class="btn btn--lime" type="submit" id="submit-inquiry-btn">
+                  <button class="btn btn--primary" type="submit" id="submit-inquiry-btn">
                     Prepare Sample Request
                   </button>
                 </div>
@@ -1415,8 +1520,8 @@
                 </div>
                 <textarea class="brief-output__text" id="brief-output-text" readonly aria-label="Generated project brief"></textarea>
                 <div class="brief-output__actions">
-                  <button class="btn btn--sm btn--forest" type="button" id="copy-brief-btn">Copy Brief</button>
-                  <a class="btn btn--sm btn--lime" id="mailto-brief-btn" href="#contact">Open in Email Client</a>
+                  <button class="btn btn--sm btn--primary" type="button" id="copy-brief-btn">Copy Brief</button>
+                  <a class="btn btn--sm btn--outline-light" id="mailto-brief-btn" href="#contact">Open in Email Client</a>
                   <button class="btn btn--sm btn--outline-light" type="button" id="edit-brief-btn">Edit Details</button>
                 </div>
                 <p class="brief-output__notice" id="brief-output-notice"></p>
@@ -1429,7 +1534,7 @@
   </main>
 
   <!-- =======================================================================
-       Structured Multi-Column Footer
+       Structured Multi-Column Light Footer
        ======================================================================= -->
   <footer class="site-footer">
     <div class="container">
@@ -1439,16 +1544,16 @@
             <img src="assets/srivaru-logo.png" alt="Sri Varu & Co." />
           </div>
           <p class="footer-brand__desc">
-            Landscape Estimation &amp; Preconstruction — Quantity takeoff, cost estimating and bid support across CSI Division 32 Exterior Improvements.
+            ISO 9001:2015 Certified Preconstruction &amp; Estimating — Quantity surveying, takeoff, cost estimating and bid support across CSI Divisions 32 &amp; 33.
           </p>
-          <p class="footer-brand__loc">Chennai, Tamil Nadu, India · Serving US landscape contractors</p>
+          <p class="footer-brand__loc">Chennai, Tamil Nadu, India · Serving US Landscape, Sitework &amp; Utility Contractors in Preconstruction Services</p>
         </div>
 
         <div>
           <div class="footer-col__title">Overview</div>
           <ul class="footer-col__list">
             <li><a href="#why-us">Why Sri Varu &amp; Co.</a></li>
-            <li><a href="#scope">CSI Division 32 Scope</a></li>
+            <li><a href="#scope">CSI Divisions 32 &amp; 33 Scope</a></li>
             <li><a href="#services">What We Do &amp; Deliverables</a></li>
             <li><a href="#platforms">Tools &amp; Expertise</a></li>
           </ul>
@@ -1457,7 +1562,7 @@
         <div>
           <div class="footer-col__title">Start Working Together</div>
           <ul class="footer-col__list">
-            <li><a href="#workflow">7-Step Workflow</a></li>
+            <li><a href="#workflow">8-Step Workflow</a></li>
             <li><a href="#engagement">Engagement Models</a></li>
             <li><a href="#sample-project">Free Sample Project</a></li>
             <li><a href="#contact">Contact &amp; Request Form</a></li>
@@ -1466,13 +1571,18 @@
       </div>
 
       <div class="footer-bottom">
-        <span>Sri Varu &amp; Co. · CSI Division 32 Landscape Estimation &amp; Preconstruction</span>
+        <span>Sri Varu &amp; Co. · ISO 9001:2015 Certified · CSI Divisions 32 &amp; 33 Landscape, Sitework &amp; Utility Estimating</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
   <script src="js/main.js" defer></script>
 </body>
 </html>
-

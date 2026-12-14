@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sri Varu & Co. — Landscape Estimation & Preconstruction
+   Sri Varu & Co. — Landscape, Sitework & Utility Estimating (CSI Div 32 & 33)
    Interactive Behavior & Site Configuration
    ========================================================================== */
 
@@ -66,6 +66,7 @@
   function initHeaderAndNav() {
     const header = document.getElementById('site-header');
     const progressBar = document.getElementById('scroll-progress');
+    const backToTop = document.getElementById('back-to-top');
     const toggle = document.getElementById('nav-toggle');
     const drawer = document.getElementById('mobile-drawer');
     if (!header || !toggle || !drawer) return;
@@ -73,6 +74,9 @@
     let ticking = false;
     const updateScrollUI = () => {
       header.classList.toggle('is-scrolled', window.scrollY > 8);
+      if (backToTop) {
+        backToTop.classList.toggle('is-visible', window.scrollY > 420);
+      }
       if (progressBar) {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
@@ -80,6 +84,12 @@
       }
       ticking = false;
     };
+
+    if (backToTop) {
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     window.addEventListener(
       'scroll',
@@ -196,7 +206,7 @@
           textEl.textContent = `Estimating team live now · ${formattedCt} CT (2:30 AM – 11:30 AM CT)`;
         } else {
           badge.classList.add('is-standby');
-          textEl.textContent = `Now ${formattedCt} CT · Team hours 2:30 AM – 11:30 AM CT (full night shift available)`;
+          textEl.textContent = `Now ${formattedCt} CT · 2:30 AM – 11:30 AM CT (adjustable morning to evening)`;
         }
       } catch (_err) {
         textEl.textContent = 'Team hours: 2:30 AM – 11:30 AM US Central Time';
@@ -228,6 +238,11 @@
         cards.forEach((card) => {
           const match = filter === 'all' || card.getAttribute('data-scope') === filter;
           card.classList.toggle('is-hidden', !match);
+          if (match) {
+            card.classList.remove('is-entering');
+            void card.offsetWidth;
+            card.classList.add('is-entering');
+          }
         });
       });
     });
@@ -411,7 +426,7 @@
         `Attention: ${SITE_CONFIG.contactName} (${SITE_CONFIG.contactRole})`,
         `From: ${nameEl.value.trim()} — ${companyEl.value.trim()}`,
         `Work Email: ${emailEl.value.trim()}`,
-        `Primary Division 32 Scope: ${scopeEl.value}`,
+        `Primary Division 32 & 33 Scope: ${scopeEl.value}`,
         `Preferred Platform: ${platformEl.value}`,
         `Engagement Preference: ${engagement}`,
         `Bid Due Date: ${dueDate}`,
@@ -485,6 +500,15 @@
       return;
     }
 
+    // Subtle sibling stagger for cards within the same container
+    const siblingCounters = new Map();
+    items.forEach((el) => {
+      const parent = el.parentElement;
+      const idx = siblingCounters.get(parent) || 0;
+      siblingCounters.set(parent, idx + 1);
+      el.style.setProperty('--reveal-delay', `${Math.min(idx, 4) * 55}ms`);
+    });
+
     const observer = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
@@ -501,6 +525,248 @@
   }
 
   /* ------------------------------------------------------------------------
+     10. Rising Lines Hero Background (Glowing Horizon + Rising Light Beams)
+     ------------------------------------------------------------------------ */
+  function initRisingLines() {
+    const hero = document.getElementById('top');
+    const canvas = document.getElementById('rising-lines-canvas');
+    if (!hero || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const palette = [
+      { r: 31, g: 104, b: 65 },   // Brand Emerald
+      { r: 46, g: 133, b: 84 },   // Botanical Green
+      { r: 74, g: 150, b: 102 },  // Sage Leaf
+      { r: 155, g: 194, b: 80 }   // Soft Lime-Chartreuse Accent
+    ];
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let beams = [];
+    let tracks = [];
+    let rafId = null;
+    let isVisible = true;
+    let lastTime = 0;
+    let pointerX = -9999;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    function createBeam(randomStart) {
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const trackX = tracks.length
+        ? tracks[Math.floor(Math.random() * tracks.length)]
+        : Math.random() * width;
+      const len = 70 + Math.random() * Math.min(180, height * 0.34);
+      const speed = 42 + Math.random() * 88;
+      const lineWidth = 1.2 + Math.random() * 1.4;
+      const alpha = 0.28 + Math.random() * 0.42;
+      const y = randomStart
+        ? Math.random() * (height + len)
+        : height + len * (0.2 + Math.random() * 0.9);
+      return { x: trackX, y, len, speed, lineWidth, alpha, color };
+    }
+
+    function resize() {
+      const rect = hero.getBoundingClientRect();
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const spacing = width < 640 ? 34 : 44;
+      const count = Math.max(8, Math.floor(width / spacing));
+      const offset = (width - (count - 1) * spacing) / 2;
+      tracks = Array.from({ length: count }, (_, i) => offset + i * spacing);
+
+      const beamCount = width < 640 ? 22 : 42;
+      beams = Array.from({ length: beamCount }, () => createBeam(true));
+    }
+
+    function drawFrame(dt) {
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle architectural vertical guide tracks fading up from horizon
+      const trackGrad = ctx.createLinearGradient(0, height, 0, 0);
+      trackGrad.addColorStop(0, 'rgba(31, 104, 65, 0.14)');
+      trackGrad.addColorStop(0.55, 'rgba(31, 104, 65, 0.045)');
+      trackGrad.addColorStop(1, 'rgba(31, 104, 65, 0)');
+
+      ctx.strokeStyle = trackGrad;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let i = 0; i < tracks.length; i += 1) {
+        const tx = Math.round(tracks[i]) + 0.5;
+        ctx.moveTo(tx, height);
+        ctx.lineTo(tx, 0);
+      }
+      ctx.stroke();
+
+      // Rising lines of light
+      for (let i = 0; i < beams.length; i += 1) {
+        const b = beams[i];
+        if (dt > 0) {
+          b.y -= b.speed * dt;
+          if (b.y + b.len < -10) {
+            beams[i] = createBeam(false);
+            continue;
+          }
+        }
+
+        const headY = b.y;
+        const tailY = b.y + b.len;
+
+        // Fade gently near top of hero and intensify slightly near pointer X
+        const heightFade = Math.max(0, Math.min(1, headY / (height * 0.28)));
+        const distX = Math.abs(b.x - pointerX);
+        const pointerBoost = distX < 150 ? (1 - distX / 150) * 0.25 : 0;
+        const peakAlpha = Math.min(0.85, (b.alpha + pointerBoost) * heightFade);
+        if (peakAlpha <= 0.01) continue;
+
+        const { r, g, b: bl } = b.color;
+        const grad = ctx.createLinearGradient(b.x, headY, b.x, tailY);
+        grad.addColorStop(0, `rgba(${r}, ${g}, ${bl}, ${peakAlpha.toFixed(3)})`);
+        grad.addColorStop(0.28, `rgba(${r}, ${g}, ${bl}, ${(peakAlpha * 0.55).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r}, ${g}, ${bl}, 0)`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = b.lineWidth;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(b.x, headY);
+        ctx.lineTo(b.x, Math.min(height, tailY));
+        ctx.stroke();
+
+        // Subtle luminous head spark
+        ctx.fillStyle = `rgba(${r}, ${g}, ${bl}, ${(peakAlpha * 0.95).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(b.x, headY, b.lineWidth * 0.95, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function loop(now) {
+      if (!isVisible) {
+        rafId = null;
+        return;
+      }
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+      lastTime = now;
+      drawFrame(dt);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    resize();
+    if (prefersReduced) {
+      drawFrame(0);
+    } else {
+      rafId = requestAnimationFrame(loop);
+    }
+
+    let resizeTimer;
+    window.addEventListener(
+      'resize',
+      () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          resize();
+          if (prefersReduced) drawFrame(0);
+        }, 140);
+      },
+      { passive: true }
+    );
+
+    if ('IntersectionObserver' in window && !prefersReduced) {
+      const visObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible && !rafId) {
+              lastTime = 0;
+              rafId = requestAnimationFrame(loop);
+            }
+          });
+        },
+        { threshold: 0.01 }
+      );
+      visObs.observe(hero);
+    }
+
+    if (finePointer && !prefersReduced) {
+      hero.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = hero.getBoundingClientRect();
+          pointerX = e.clientX - rect.left;
+        },
+        { passive: true }
+      );
+      hero.addEventListener('pointerleave', () => {
+        pointerX = -9999;
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     11. Subtle KPI Count-Up Animation
+     ------------------------------------------------------------------------ */
+  function initKpiCountUp() {
+    const strip = document.querySelector('.kpi-strip');
+    if (!strip || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const cells = Array.from(strip.querySelectorAll('.kpi-cell__value'));
+    const targets = cells
+      .map((el) => {
+        const raw = el.textContent.trim();
+        const m = raw.match(/^(\$?)(\d+)(.*)$/);
+        if (!m || raw.startsWith('ISO')) return null;
+        return { el, prefix: m[1], end: parseInt(m[2], 10), suffix: m[3] };
+      })
+      .filter(Boolean);
+
+    if (!targets.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const duration = 680;
+          const start = performance.now();
+
+          function frame(now) {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            targets.forEach((item) => {
+              const current = Math.max(1, Math.round(item.end * eased));
+              item.el.textContent = `${item.prefix}${current}${item.suffix}`;
+            });
+            if (t < 1) {
+              requestAnimationFrame(frame);
+            } else {
+              targets.forEach((item) => {
+                item.el.textContent = `${item.prefix}${item.end}${item.suffix}`;
+              });
+            }
+          }
+
+          requestAnimationFrame(frame);
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(strip);
+  }
+
+  /* ------------------------------------------------------------------------
      Initialize
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
@@ -513,6 +779,8 @@
     initEngagementSelector();
     initInquiryForm();
     initScrollReveal();
+    initRisingLines();
+    initKpiCountUp();
   });
 })();
 
