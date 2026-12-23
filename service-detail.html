@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Detail — Sri Varu &amp; Co. Preconstruction &amp; Estimating</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <meta name="description" content="Detailed trade estimating, quantity takeoff, RFI review and preconstruction bid support by Sri Varu & Co." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =======================================================================
+       Sticky Header
+       ======================================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="index.html" aria-label="Sri Varu & Co. home">
+        <img class="brand-lockup__logo" src="assets/srivaru-logo.png" alt="Sri Varu & Co." />
+        <span class="brand-lockup__divider" aria-hidden="true"></span>
+        <span class="brand-lockup__tag">Preconstruction &amp; Estimating</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="primary-nav__link" href="why-us.html">Why Us</a>
+        <a class="primary-nav__link is-active" href="services.html" aria-current="page">Services</a>
+        <a class="primary-nav__link" href="platforms.html">Platforms</a>
+        <a class="primary-nav__link" href="workflow.html">Workflow</a>
+        <a class="primary-nav__link" href="engagement.html">Engagement</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--sm btn--primary" href="sample-project.html">Free Sample Project</a>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress"></div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-drawer__links" aria-label="Mobile navigation">
+        <a class="mobile-drawer__link" href="why-us.html">Why Us</a>
+        <a class="mobile-drawer__link is-active" href="services.html" aria-current="page">Services</a>
+        <a class="mobile-drawer__link" href="platforms.html">Platforms &amp; Expertise</a>
+        <a class="mobile-drawer__link" href="workflow.html">8-Step Workflow</a>
+        <a class="mobile-drawer__link" href="engagement.html">Working Together</a>
+      </nav>
+      <div class="mobile-drawer__actions">
+        <a class="btn btn--primary" href="sample-project.html">Request Free Sample Project</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <section class="section" id="service-detail-root">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="services.html">← All Services</a>
+          <span aria-hidden="true">/</span>
+          <span id="sd-breadcrumb">Concrete Estimating</span>
+        </nav>
+
+        <div class="service-detail__hero">
+          <span class="eyebrow" id="sd-csi">SERVICE 01 · CSI DIVISION 03 · CONCRETE</span>
+          <h1 class="section-title" id="sd-title">Concrete Estimating</h1>
+          <p class="section-lead" id="sd-lead"></p>
+          <p class="service-detail__overview" id="sd-overview"></p>
+
+          <div class="service-detail__actions">
+            <a class="btn btn--primary" id="sd-request-btn" href="sample-project.html#contact">Request Free Sample Project</a>
+            <a class="btn btn--outline-light" href="workflow.html">View 8-Step Workflow</a>
+          </div>
+        </div>
+
+        <div class="service-detail__grid">
+          <div class="service-detail__panel">
+            <div class="deliverables-box__eyebrow">What We Quantify &amp; Estimate</div>
+            <ul class="bullet-list" id="sd-scope-list"></ul>
+
+            <div class="service-detail__units">
+              <span class="service-detail__units-label">Measurement Units</span>
+              <div class="units-badges" id="sd-units"></div>
+            </div>
+          </div>
+
+          <div class="deliverables-box">
+            <div class="deliverables-box__eyebrow">What You Receive</div>
+            <ul class="deliverables-grid" id="sd-deliverables-list"></ul>
+            <p class="deliverables-box__note">
+              ISO 9001:2015 certified 3-person QA review · Small-project takeoff in ~1 day · Priced estimate in 3–4 days · Addenda updated in 1–2 days.
+            </p>
+          </div>
+        </div>
+
+        <div class="other-services-box">
+          <div class="other-services-box__label">Explore All 11 Services</div>
+          <div class="other-services-pills" id="sd-other-services"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       Structured Multi-Column Light Footer
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo-pill">
+            <img src="assets/srivaru-logo.png" alt="Sri Varu & Co." />
+          </div>
+          <p class="footer-brand__desc">
+            ISO 9001:2015 Certified Preconstruction &amp; Estimating — Quantity surveying, takeoff, cost estimating and bid support across CSI Divisions 03, 04, 08, 09, 10, 12, 31, 32 &amp; 33.
+          </p>
+          <p class="footer-brand__loc">Chennai, Tamil Nadu, India · Serving US Construction, Sitework &amp; Utility Contractors in Preconstruction Services</p>
+        </div>
+
+        <div>
+          <div class="footer-col__title">Overview</div>
+          <ul class="footer-col__list">
+            <li><a href="why-us.html">Why Sri Varu &amp; Co.</a></li>
+            <li><a href="index.html#divisions">CSI Divisions</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="platforms.html">Tools &amp; Expertise</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col__title">Start Working Together</div>
+          <ul class="footer-col__list">
+            <li><a href="workflow.html">8-Step Workflow</a></li>
+            <li><a href="engagement.html">Engagement Models</a></li>
+            <li><a href="sample-project.html">Free Sample Project</a></li>
+            <li><a href="sample-project.html#contact">Contact &amp; Request Form</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Sri Varu &amp; Co. · ISO 9001:2015 Certified · CSI Divisions 03–33 Construction &amp; Preconstruction Estimating</span>
+        <a href="#main-content">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/service-detail.js" defer></script>
+</body>
+</html>

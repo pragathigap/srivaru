@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sri Varu & Co. — Landscape, Sitework & Utility Estimating (CSI Div 32 & 33)
+   Sri Varu & Co. — Construction & Preconstruction Estimating (CSI Div 03–33)
    Interactive Behavior & Site Configuration
    ========================================================================== */
 
@@ -142,11 +142,12 @@
     const navLinks = Array.from(
       document.querySelectorAll('.primary-nav__link, .mobile-drawer__link')
     );
-    const sections = ['why-us', 'scope', 'services', 'platforms', 'workflow', 'engagement', 'sample-project']
+    const sections = ['why-us', 'divisions', 'services', 'platforms', 'workflow', 'engagement', 'sample-project']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
-    if (!sections.length || !('IntersectionObserver' in window)) return;
+    // Only run single-page scrollspy when multiple sections are present on one page
+    if (sections.length < 2 || !('IntersectionObserver' in window)) return;
 
     const setActive = (id) => {
       navLinks.forEach((link) => {
@@ -278,7 +279,7 @@
     boxes.forEach((b) => b.addEventListener('change', refreshCounter));
     refreshCounter();
 
-    if (attachBtn && notesField && contactSection) {
+    if (attachBtn) {
       attachBtn.addEventListener('click', () => {
         const selected = boxes.filter((b) => b.checked).map((b) => `- ${b.value}`);
         if (!selected.length) {
@@ -290,15 +291,23 @@
         }
 
         const block = `Available materials:\n${selected.join('\n')}`;
-        const existing = notesField.value.trim();
-        if (!existing.includes('Available materials:')) {
-          notesField.value = existing ? `${existing}\n\n${block}` : block;
+        if (notesField && contactSection) {
+          const existing = notesField.value.trim();
+          if (!existing.includes('Available materials:')) {
+            notesField.value = existing ? `${existing}\n\n${block}` : block;
+          } else {
+            notesField.value = existing.replace(/Available materials:[\s\S]*$/, block);
+          }
+          contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => notesField.focus(), 450);
         } else {
-          notesField.value = existing.replace(/Available materials:[\s\S]*$/, block);
+          try {
+            sessionStorage.setItem('srivaru_checklist', block);
+          } catch (_err) {
+            // Ignore storage errors in restricted contexts
+          }
+          window.location.href = 'sample-project.html#contact';
         }
-
-        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => notesField.focus(), 450);
       });
     }
   }
@@ -309,7 +318,7 @@
   function initEngagementSelector() {
     const cards = Array.from(document.querySelectorAll('.engagement-card[data-engagement]'));
     const engagementSelect = document.getElementById('req-engagement');
-    if (!cards.length || !engagementSelect) return;
+    if (!cards.length) return;
 
     function syncCards(selectedValue) {
       cards.forEach((card) => {
@@ -324,19 +333,33 @@
       });
     }
 
+    try {
+      const saved = sessionStorage.getItem('srivaru_engagement');
+      if (saved) syncCards(saved);
+    } catch (_err) {
+      // Ignore storage errors
+    }
+
     cards.forEach((card) => {
       card.addEventListener('click', () => {
         const model = card.getAttribute('data-engagement');
         const alreadySelected = card.classList.contains('is-selected');
         const nextVal = alreadySelected ? 'Start with Free Sample Project' : model;
-        engagementSelect.value = nextVal;
+        if (engagementSelect) engagementSelect.value = nextVal;
+        try {
+          sessionStorage.setItem('srivaru_engagement', nextVal);
+        } catch (_err) {
+          // Ignore storage errors
+        }
         syncCards(nextVal);
       });
     });
 
-    engagementSelect.addEventListener('change', () => {
-      syncCards(engagementSelect.value);
-    });
+    if (engagementSelect) {
+      engagementSelect.addEventListener('change', () => {
+        syncCards(engagementSelect.value);
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -358,18 +381,29 @@
 
     if (!form || !typeInput || !briefBox || !briefText) return;
 
+    const sampleOnlyFields = Array.from(form.querySelectorAll('[data-mode="sample"]'));
+    const callOnlyFields = Array.from(form.querySelectorAll('[data-mode="call"]'));
+
     function setInquiryType(type) {
       typeInput.value = type;
+      const isCall = type === 'Discovery Call';
       toggleBtns.forEach((btn) => {
         const active = btn.getAttribute('data-inquiry-type') === type;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', String(active));
       });
+      sampleOnlyFields.forEach((el) => {
+        el.hidden = isCall;
+      });
+      callOnlyFields.forEach((el) => {
+        el.hidden = !isCall;
+      });
       if (submitBtn) {
-        submitBtn.textContent =
-          type === 'Discovery Call' ? 'Prepare Call Request' : 'Prepare Sample Request';
+        submitBtn.textContent = isCall ? 'Prepare Call Request' : 'Prepare Sample Request';
       }
     }
+
+    setInquiryType(typeInput.value || 'Free Sample Project');
 
     toggleBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -398,42 +432,93 @@
     const nameEl = document.getElementById('req-name');
     const companyEl = document.getElementById('req-company');
     const emailEl = document.getElementById('req-email');
+    const phoneEl = document.getElementById('req-phone');
     const dueEl = document.getElementById('req-due');
+    const callDateEl = document.getElementById('req-call-date');
+    const filesEl = document.getElementById('req-files');
+    const filePreviewEl = document.getElementById('file-list-preview');
     const scopeEl = document.getElementById('req-scope');
     const platformEl = document.getElementById('req-platform');
     const engagementEl = document.getElementById('req-engagement');
     const notesEl = document.getElementById('req-notes');
 
+    if (filesEl && filePreviewEl) {
+      filesEl.addEventListener('change', () => {
+        const files = Array.from(filesEl.files || []);
+        filePreviewEl.textContent = files.length
+          ? `Selected (${files.length}): ${files.map((f) => f.name).join(', ')}`
+          : '';
+      });
+    }
+
+    // Hydrate checklist items or engagement model carried over from other pages
+    try {
+      const savedEngagement = sessionStorage.getItem('srivaru_engagement');
+      if (savedEngagement && engagementEl) {
+        engagementEl.value = savedEngagement;
+      }
+      const savedService = sessionStorage.getItem('srivaru_service_note');
+      if (savedService && notesEl && !notesEl.value.includes(savedService)) {
+        notesEl.value = notesEl.value.trim()
+          ? `${savedService}\n\n${notesEl.value.trim()}`
+          : savedService;
+        sessionStorage.removeItem('srivaru_service_note');
+      }
+      const savedChecklist = sessionStorage.getItem('srivaru_checklist');
+      if (savedChecklist && notesEl && !notesEl.value.includes('Available materials:')) {
+        notesEl.value = notesEl.value.trim()
+          ? `${notesEl.value.trim()}\n\n${savedChecklist}`
+          : savedChecklist;
+      }
+    } catch (_err) {
+      // Ignore storage errors
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+
+      const inquiryType = typeInput.value;
+      const isCall = inquiryType === 'Discovery Call';
 
       const okName = validateField(nameEl, 'err-name', (v) => v.length > 0);
       const okCompany = validateField(companyEl, 'err-company', (v) => v.length > 0);
       const okEmail = validateField(emailEl, 'err-email', (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      const okPhone = phoneEl ? validateField(phoneEl, 'err-phone', (v) => v.length >= 7) : true;
+      const okCallDate = isCall && callDateEl ? validateField(callDateEl, 'err-call-date', (v) => v.length > 0) : true;
 
-      if (!okName || !okCompany || !okEmail) {
+      if (!okName || !okCompany || !okEmail || !okPhone || !okCallDate) {
         return;
       }
 
-      const inquiryType = typeInput.value;
-      const dueDate = dueEl.value ? dueEl.value : 'Not specified';
       const engagement = engagementEl ? engagementEl.value : 'Start with Free Sample Project';
-      const notes = notesEl.value.trim() || 'None provided';
+      const phoneVal = phoneEl ? phoneEl.value.trim() : 'Not provided';
 
-      const summary = [
+      const lines = [
         `Sri Varu & Co. — ${inquiryType}`,
         `----------------------------------------`,
         `Attention: ${SITE_CONFIG.contactName} (${SITE_CONFIG.contactRole})`,
         `From: ${nameEl.value.trim()} — ${companyEl.value.trim()}`,
         `Work Email: ${emailEl.value.trim()}`,
-        `Primary Division 32 & 33 Scope: ${scopeEl.value}`,
+        `Mobile Number: ${phoneVal}`,
+        `Primary CSI Division: ${scopeEl.value}`,
         `Preferred Platform: ${platformEl.value}`,
-        `Engagement Preference: ${engagement}`,
-        `Bid Due Date: ${dueDate}`,
-        ``,
-        `Project Notes:`,
-        notes
-      ].join('\n');
+        `Engagement Preference: ${engagement}`
+      ];
+
+      if (isCall) {
+        lines.push(`Preferred Call Date: ${callDateEl && callDateEl.value ? callDateEl.value : 'Not specified'}`);
+      } else {
+        const dueDate = dueEl && dueEl.value ? dueEl.value : 'Not specified';
+        const selectedFiles = filesEl && filesEl.files && filesEl.files.length
+          ? Array.from(filesEl.files).map((f) => f.name).join(', ')
+          : 'None selected';
+        const notes = notesEl && notesEl.value.trim() ? notesEl.value.trim() : 'None provided';
+        lines.push(`Bid Due Date: ${dueDate}`);
+        lines.push(`Attached Files (attach when sending): ${selectedFiles}`);
+        lines.push('', 'Project Notes:', notes);
+      }
+
+      const summary = lines.join('\n');
 
       briefText.value = summary;
       form.hidden = true;
@@ -525,192 +610,96 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Rising Lines Hero Background (Glowing Horizon + Rising Light Beams)
+     10. Hero 5-Photo Seamless Auto-Scrolling Background Slider
      ------------------------------------------------------------------------ */
-  function initRisingLines() {
+  function initHeroSlider() {
     const hero = document.getElementById('top');
-    const canvas = document.getElementById('rising-lines-canvas');
-    if (!hero || !canvas) return;
+    const slider = document.getElementById('hero-bg-slider');
+    const track = document.getElementById('hero-bg-track');
+    if (!hero || !track) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const palette = [
-      { r: 31, g: 104, b: 65 },   // Brand Emerald
-      { r: 46, g: 133, b: 84 },   // Botanical Green
-      { r: 74, g: 150, b: 102 },  // Sage Leaf
-      { r: 155, g: 194, b: 80 }   // Soft Lime-Chartreuse Accent
-    ];
-
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let beams = [];
-    let tracks = [];
-    let rafId = null;
-    let isVisible = true;
-    let lastTime = 0;
-    let pointerX = -9999;
-
+    const totalRealSlides = 5; // 5 photos + 1 cloned first slide for seamless loop
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    if (prefersReduced) return;
 
-    function createBeam(randomStart) {
-      const color = palette[Math.floor(Math.random() * palette.length)];
-      const trackX = tracks.length
-        ? tracks[Math.floor(Math.random() * tracks.length)]
-        : Math.random() * width;
-      const len = 70 + Math.random() * Math.min(180, height * 0.34);
-      const speed = 42 + Math.random() * 88;
-      const lineWidth = 1.2 + Math.random() * 1.4;
-      const alpha = 0.28 + Math.random() * 0.42;
-      const y = randomStart
-        ? Math.random() * (height + len)
-        : height + len * (0.2 + Math.random() * 0.9);
-      return { x: trackX, y, len, speed, lineWidth, alpha, color };
-    }
-
-    function resize() {
-      const rect = hero.getBoundingClientRect();
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const spacing = width < 640 ? 34 : 44;
-      const count = Math.max(8, Math.floor(width / spacing));
-      const offset = (width - (count - 1) * spacing) / 2;
-      tracks = Array.from({ length: count }, (_, i) => offset + i * spacing);
-
-      const beamCount = width < 640 ? 22 : 42;
-      beams = Array.from({ length: beamCount }, () => createBeam(true));
-    }
-
-    function drawFrame(dt) {
-      ctx.clearRect(0, 0, width, height);
-
-      // Subtle architectural vertical guide tracks fading up from horizon
-      const trackGrad = ctx.createLinearGradient(0, height, 0, 0);
-      trackGrad.addColorStop(0, 'rgba(31, 104, 65, 0.14)');
-      trackGrad.addColorStop(0.55, 'rgba(31, 104, 65, 0.045)');
-      trackGrad.addColorStop(1, 'rgba(31, 104, 65, 0)');
-
-      ctx.strokeStyle = trackGrad;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let i = 0; i < tracks.length; i += 1) {
-        const tx = Math.round(tracks[i]) + 0.5;
-        ctx.moveTo(tx, height);
-        ctx.lineTo(tx, 0);
-      }
-      ctx.stroke();
-
-      // Rising lines of light
-      for (let i = 0; i < beams.length; i += 1) {
-        const b = beams[i];
-        if (dt > 0) {
-          b.y -= b.speed * dt;
-          if (b.y + b.len < -10) {
-            beams[i] = createBeam(false);
-            continue;
-          }
+    // Smooth GPU scroll-linked parallax + subtle zoom on hero background images
+    if (slider) {
+      let scrollTicking = false;
+      const updateParallax = () => {
+        const heroHeight = hero.offsetHeight || 1;
+        const y = window.scrollY;
+        if (y <= heroHeight + 80) {
+          const progress = Math.min(1, Math.max(0, y / heroHeight));
+          const offsetY = y * 0.26;
+          const scale = 1 + progress * 0.08;
+          slider.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
         }
+        scrollTicking = false;
+      };
 
-        const headY = b.y;
-        const tailY = b.y + b.len;
-
-        // Fade gently near top of hero and intensify slightly near pointer X
-        const heightFade = Math.max(0, Math.min(1, headY / (height * 0.28)));
-        const distX = Math.abs(b.x - pointerX);
-        const pointerBoost = distX < 150 ? (1 - distX / 150) * 0.25 : 0;
-        const peakAlpha = Math.min(0.85, (b.alpha + pointerBoost) * heightFade);
-        if (peakAlpha <= 0.01) continue;
-
-        const { r, g, b: bl } = b.color;
-        const grad = ctx.createLinearGradient(b.x, headY, b.x, tailY);
-        grad.addColorStop(0, `rgba(${r}, ${g}, ${bl}, ${peakAlpha.toFixed(3)})`);
-        grad.addColorStop(0.28, `rgba(${r}, ${g}, ${bl}, ${(peakAlpha * 0.55).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${r}, ${g}, ${bl}, 0)`);
-
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = b.lineWidth;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(b.x, headY);
-        ctx.lineTo(b.x, Math.min(height, tailY));
-        ctx.stroke();
-
-        // Subtle luminous head spark
-        ctx.fillStyle = `rgba(${r}, ${g}, ${bl}, ${(peakAlpha * 0.95).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(b.x, headY, b.lineWidth * 0.95, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function loop(now) {
-      if (!isVisible) {
-        rafId = null;
-        return;
-      }
-      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
-      lastTime = now;
-      drawFrame(dt);
-      rafId = requestAnimationFrame(loop);
-    }
-
-    resize();
-    if (prefersReduced) {
-      drawFrame(0);
-    } else {
-      rafId = requestAnimationFrame(loop);
-    }
-
-    let resizeTimer;
-    window.addEventListener(
-      'resize',
-      () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          resize();
-          if (prefersReduced) drawFrame(0);
-        }, 140);
-      },
-      { passive: true }
-    );
-
-    if ('IntersectionObserver' in window && !prefersReduced) {
-      const visObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            isVisible = entry.isIntersecting;
-            if (isVisible && !rafId) {
-              lastTime = 0;
-              rafId = requestAnimationFrame(loop);
-            }
-          });
-        },
-        { threshold: 0.01 }
-      );
-      visObs.observe(hero);
-    }
-
-    if (finePointer && !prefersReduced) {
-      hero.addEventListener(
-        'pointermove',
-        (e) => {
-          const rect = hero.getBoundingClientRect();
-          pointerX = e.clientX - rect.left;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!scrollTicking) {
+            requestAnimationFrame(updateParallax);
+            scrollTicking = true;
+          }
         },
         { passive: true }
       );
-      hero.addEventListener('pointerleave', () => {
-        pointerX = -9999;
-      });
+      updateParallax();
     }
+
+    let index = 0;
+    let timerId = null;
+    let isHeroVisible = true;
+
+    function goToNext() {
+      index += 1;
+      track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+    }
+
+    track.addEventListener('transitionend', () => {
+      if (index >= totalRealSlides) {
+        track.classList.add('is-resetting');
+        index = 0;
+        track.style.transform = 'translate3d(0, 0, 0)';
+        void track.offsetWidth;
+        track.classList.remove('is-resetting');
+      }
+    });
+
+    function start() {
+      if (timerId || !isHeroVisible || document.hidden) return;
+      timerId = setInterval(goToNext, 4200);
+    }
+
+    function stop() {
+      if (!timerId) return;
+      clearInterval(timerId);
+      timerId = null;
+    }
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isHeroVisible = entry.isIntersecting;
+            if (isHeroVisible) start();
+            else stop();
+          });
+        },
+        { threshold: 0.05 }
+      );
+      obs.observe(hero);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    start();
   }
 
   /* ------------------------------------------------------------------------
@@ -779,7 +768,7 @@
     initEngagementSelector();
     initInquiryForm();
     initScrollReveal();
-    initRisingLines();
+    initHeroSlider();
     initKpiCountUp();
   });
 })();
